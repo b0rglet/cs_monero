@@ -1,0 +1,55 @@
+The serializer asked Boost for an enumeration's unsigned type. Boost 1.85
+answers by casting -1 to the enumeration in a constant expression, which
+clang 20 and later reject; GCC, and the NDK's clang 19, let it pass. The
+standard library's make_unsigned gives the same type without the cast.
+
+From monero c93c4fc829d31282e31450f3671034601421d4c5 ("Misc clang 21
+fixes"), which also tests that the two agree; only its change to this
+file is taken.
+
+diff --git a/monero/src/serialization/binary_archive.h b/monero/src/serialization/binary_archive.h
+--- a/monero/src/serialization/binary_archive.h
++++ b/monero/src/serialization/binary_archive.h
+@@ -36,5 +36,6 @@
+ #include <cassert>
+ #include <iostream>
+ #include <iterator>
++#include <type_traits>
+ #include <boost/endian/conversion.hpp>
+ #include <boost/type_traits/make_unsigned.hpp>
+@@ -106,7 +107,7 @@ struct binary_archive<false> : public binary_archive_base<false>
+   template <class T>
+   void serialize_int(T &v)
+   {
+-    serialize_uint(*(typename boost::make_unsigned<T>::type *)&v);
++    serialize_uint(*(typename std::make_unsigned<T>::type *)&v);
+   }
+
+   /*! \fn serialize_uint
+@@ -137,7 +138,7 @@ struct binary_archive<false> : public binary_archive_base<false>
+   template <class T>
+   void serialize_varint(T &v)
+   {
+-    serialize_uvarint(*(typename boost::make_unsigned<T>::type *)(&v));
++    serialize_uvarint(*(typename std::make_unsigned<T>::type *)(&v));
+   }
+
+   template <class T>
+@@ -190,7 +191,7 @@ struct binary_archive<true> : public binary_archive_base<true>
+   template <class T>
+   void serialize_int(T v)
+   {
+-    serialize_uint(static_cast<typename boost::make_unsigned<T>::type>(v));
++    serialize_uint(static_cast<typename std::make_unsigned<T>::type>(v));
+   }
+   template <class T>
+   void serialize_uint(T v)
+@@ -209,7 +210,7 @@ struct binary_archive<true> : public binary_archive_base<true>
+   template <class T>
+   void serialize_varint(T &v)
+   {
+-    serialize_uvarint(*(typename boost::make_unsigned<T>::type *)(&v));
++    serialize_uvarint(*(typename std::make_unsigned<T>::type *)(&v));
+   }
+
+   template <class T>

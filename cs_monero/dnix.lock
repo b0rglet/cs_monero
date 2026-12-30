@@ -1,0 +1,14 @@
+{
+  "release": "a9d7c6a36bba",
+  "date": "2026-12-30",
+  "files": {
+    "aarch64-apple-darwin/libmonero_libwallet2_api_c.dylib": "3aac6a29964819f47e27b1e21d9340008c07b8ae47940f4c0dee4d21eb49c7c2",
+    "aarch64-apple-ios/libmonero_libwallet2_api_c.dylib": "9befe6e9e8a9897d20918464488308f5226aa7eee5b21ff305f7fcb327560a9d",
+    "aarch64-linux-android/libmonero_libwallet2_api_c.so": "90eda0577408c57bbfeb78b8a4490313ebf95ff03eeec2d1a65fc115cab8ecd2",
+    "armv7-linux-androideabi/libmonero_libwallet2_api_c.so": "7b1d3c3525d8375b70d17abaed49b942b5ab4e393f3340655b0abd9561bdbf47",
+    "x86_64-apple-darwin/libmonero_libwallet2_api_c.dylib": "7da723a20386d33e1bc7bdabb198b46eead63c9e127cd8bf2047f0d098b2b4a5",
+    "x86_64-linux-android/libmonero_libwallet2_api_c.so": "57a7250ea921e7790039270f86a79f0124491d2e541b27774203a7e37bda12b5",
+    "x86_64-pc-windows-gnullvm/monero_libwallet2_api_c.dll": "5cdf13c23934af05f50e50fc7c91e5e87825e86afc7b4ffd92577b228ce9bb1f",
+    "x86_64-unknown-linux-gnu/libmonero_libwallet2_api_c.so": "bdf0a819039a8283bca36fefeb0438de4b9c6c0b815b5818d03628a8b28e8652"
+  }
+}

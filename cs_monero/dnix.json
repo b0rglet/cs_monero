@@ -1,0 +1,125 @@
+{
+  "name": "cs_monero",
+  "repository": "https://github.com/cypherstack/cs_monero",
+  "library": "monero_libwallet2_api_c",
+  "asset": "src/ffi_bindings/generated_bindings_monero.g.dart",
+  "cxx": {
+    "source": "native",
+    "build": "build.sh",
+    "tools": ["autoconf", "automake", "libtool", "pkg-config", "gperf", "git", "which", "m4"],
+    "sources": {
+      "monero_c": {
+        "url": "https://github.com/MrCyjaneK/monero_c/archive/07f7a7f80735130ebfa5842ddee5139076408c0d.tar.gz",
+        "hash": "sha256-N/qtmNqPzirBloQbCcEf4I+gvvKsQPMzn4MuPgE1sEI=",
+        "unpack": true
+      },
+      "monero": {
+        "url": "https://github.com/monero-project/monero/archive/0232839913b13cf0ab0bb7ad25fff0c05f37d2fe.tar.gz",
+        "hash": "sha256-g34A4rvvvfuoHjAtYJuI7nOe/cck+DAM2WejEWWyKjs=",
+        "unpack": true
+      },
+      "external-miniupnp": {
+        "url": "https://github.com/miniupnp/miniupnp/archive/544e6fcc73c5ad9af48a8985c94f0f1d742ef2e0.tar.gz",
+        "hash": "sha256-opd0hcZV+pjC3Mae3Yf6AR5fj6xVwGm9LuU5zEPxBKc=",
+        "unpack": true
+      },
+      "external-randomx": {
+        "url": "https://github.com/MrCyjaneK/RandomX/archive/ce72c9bb9cb799e0d9171094b9abb009e04c5bfc.tar.gz",
+        "hash": "sha256-CujkwqHfnl+bSrLIReKlxzOiqGr1ocKVsAlQ2VEcK6c=",
+        "unpack": true
+      },
+      "external-rapidjson": {
+        "url": "https://github.com/Tencent/rapidjson/archive/129d19ba7f496df5e33658527a7158c79b99c21c.tar.gz",
+        "hash": "sha256-8bOIOmPL2uC6tic1s5MEBgxLRpI2wsyJvkcyzvygHBQ=",
+        "unpack": true
+      },
+      "external-supercop": {
+        "url": "https://github.com/monero-project/supercop/archive/633500ad8c8759995049ccd022107d1fa8a1bbc9.tar.gz",
+        "hash": "sha256-26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=",
+        "unpack": true
+      },
+      "external-trezor-common": {
+        "url": "https://github.com/trezor/trezor-common/archive/bff7fdfe436c727982cc553bdfb29a9021b423b0.tar.gz",
+        "hash": "sha256-VNypeEz9AV0ts8X3vINwYMOgO8VpNmyUPC4iY3OOuZI=",
+        "unpack": true
+      },
+      "external-bc-ur": {
+        "url": "https://github.com/MrCyjaneK/bc-ur/archive/d82e7c753e710b8000706dc3383b498438795208.tar.gz",
+        "hash": "sha256-96mD5YqlJd4R5lRbavxREwaEdxp/o1bUeOjh+FEkXTw=",
+        "unpack": true
+      },
+      "external-polyseed": {
+        "url": "https://github.com/tevador/polyseed/archive/bd79f5014c331273357277ed8a3d756fb61b9fa1.tar.gz",
+        "hash": "sha256-Vuo2FydkCNnS7OrkcevjZsqz49RzLiRq48BIg37K/AQ=",
+        "unpack": true
+      },
+      "external-utf8proc": {
+        "url": "https://github.com/JuliaStrings/utf8proc/archive/3de4596fbe28956855df2ecb3c11c0bbc3535838.tar.gz",
+        "hash": "sha256-DNnrKLwks3hP83K56Yjh9P3cVbivzssblKIx4M/RKqw=",
+        "unpack": true
+      },
+      "boost_1_85_0.tar.bz2": {
+        "url": "https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.bz2",
+        "hash": "7009fe1faa1697476bdc7027703a2badb84e849b7b0baad5086b087b971f8617"
+      },
+      "openssl-3.0.13.tar.gz": {
+        "url": "https://github.com/openssl/openssl/releases/download/openssl-3.0.13/openssl-3.0.13.tar.gz",
+        "hash": "88525753f79d3bec27d2fa7c66aa0b92b3aa9498dafd93d7cfa4b3780cdae313"
+      },
+      "zeromq-4.3.5.tar.gz": {
+        "url": "https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz",
+        "hash": "6653ef5910f17954861fe72332e68b03ca6e4d9c7160eb3a8de5a5a913bfab43"
+      },
+      "libiconv-1.17.tar.gz": {
+        "url": "https://ftp.gnu.org/gnu/libiconv/libiconv-1.17.tar.gz",
+        "hash": "8f74213b56238c85a50a5329f77e06198771e70dd9a739779f4c02f65d971313"
+      },
+      "expat-2.6.0.tar.bz2": {
+        "url": "https://github.com/libexpat/libexpat/releases/download/R_2_6_0/expat-2.6.0.tar.bz2",
+        "hash": "ff60e6a6b6ce570ae012dc7b73169c7fdf4b6bf08c12ed0ec6f55736b78d85ba"
+      },
+      "unbound-1.23.0.tar.gz": {
+        "url": "https://www.nlnetlabs.nl/downloads/unbound/unbound-1.23.0.tar.gz",
+        "hash": "959bd5f3875316d7b3f67ee237a56de5565f5b35fc9b5fc3cea6cfe735a03bb8"
+      },
+      "libsodium-1.0.18.tar.gz": {
+        "url": "https://github.com/jedisct1/libsodium/releases/download/1.0.18-RELEASE/libsodium-1.0.18.tar.gz",
+        "hash": "6f504490b342a4f8a4c4a02fc9b866cbef8622d5df4e5452b46be121e46636c1"
+      },
+      "eudev-v3.2.6.tar.gz": {
+        "url": "https://github.com/gentoo/eudev/archive/v3.2.6.tar.gz",
+        "hash": "a96ecb8637667897b8bd4dee4c22c7c5f08b327be45186e912ce6bc768385852"
+      },
+      "libunwind-1.5.0.tar.gz": {
+        "url": "https://github.com/libunwind/libunwind/releases/download/v1.5/libunwind-1.5.0.tar.gz",
+        "hash": "90337653d92d4a13de590781371c604f9031cdb50520366aa1e3a91e1efb1017"
+      },
+      "hidapi-0.13.1.tar.gz": {
+        "url": "https://github.com/libusb/hidapi/archive/refs/tags/hidapi-0.13.1.tar.gz",
+        "hash": "476a2c9a4dc7d1fc97dd223b84338dbea3809a84caea2dcd887d9778725490e3"
+      },
+      "libusb-1.0.26.tar.bz2": {
+        "url": "https://github.com/libusb/libusb/releases/download/v1.0.26/libusb-1.0.26.tar.bz2",
+        "hash": "12ce7a61fc9854d1d2a1ffe095f7b5fac19ddba095c259e6067a46500381b5a5"
+      }
+    }
+  },
+  "toolchains": {
+    "xcode": "27.0",
+    "xcodeBuild": "27A266a"
+  },
+  "floors": {
+    "android": 21,
+    "glibc": "2.30"
+  },
+  "targets": [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "aarch64-apple-ios",
+    "aarch64-linux-android",
+    "armv7-linux-androideabi",
+    "x86_64-linux-android",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-gnullvm"
+  ]
+}

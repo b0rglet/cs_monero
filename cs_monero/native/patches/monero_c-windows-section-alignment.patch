@@ -1,0 +1,20 @@
+monero_c links the Windows library with sections aligned to 16 KiB, as it
+aligns the others to 16 KiB pages for the phones that have them. Windows
+has no such pages, and the linker the library is built with here takes
+no option for it: sections get the usual 4 KiB. The committed DLL has
+the 16 KiB; nothing reads the difference.
+
+diff --git a/monero_libwallet2_api_c/CMakeLists.txt b/monero_libwallet2_api_c/CMakeLists.txt
+--- a/monero_libwallet2_api_c/CMakeLists.txt
++++ b/monero_libwallet2_api_c/CMakeLists.txt
+@@ -165,9 +165,6 @@ endif()
+ #                        ${EXTRA_LIBS_ANDROID}")
+
+
+-if (${HOST_ABI} STREQUAL "x86_64-w64-mingw32" OR
+-    ${HOST_ABI} STREQUAL "i686-w64-mingw32")
+-    target_link_options(wallet2_api_c PRIVATE "-Wl,--section-alignment,16384")
+-elseif(${HOST_ABI} MATCHES "-linux-")
++if(${HOST_ABI} MATCHES "-linux-")
+     target_link_options(wallet2_api_c PRIVATE "-Wl,-z,max-page-size=16384")
+ endif()
